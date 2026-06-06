@@ -30,7 +30,7 @@ The persistence engine relies on a local database file located in the root of th
 
 ### Automated Backups (Cronjob)
 The server automatically backs up the database **every 6 hours** using a Linux `cron` job. 
-* **The Backup Script:** is located at `/home/brian-vasquez/arma3server/A3M_OPERATOR_PANEL/crontab_backup.sh`
+* **The Backup Script:** is located at `/home/brian-vasquez/arma3server/a3m-operator-panel/crontab_backup.sh`
 * **The Backups:** are saved as timestamped `.sqlite` files in your designated archive directory.
 * **Manual Backup:** You can manually trigger a backup at any time by running `./crontab_backup.sh` from the terminal.
 
