@@ -9,7 +9,7 @@ echo "========================================="
 
 # 1. Compile Global Leaderboards
 echo "[1/3] Compiling Global Leaderboards via Python..."
-/usr/bin/python3 "/home/brian-vasquez/aim-arma/projects/a3m-sqlite-bridge/scripts/compile_global_leaderboards.py"
+/usr/bin/python3 "/home/brian-vasquez/arma3server/a3m-operator-panel/compile_global_leaderboards.py"
 
 # 2. Clean Environment
 echo "[2/3] Cleaning up ghost processes..."
