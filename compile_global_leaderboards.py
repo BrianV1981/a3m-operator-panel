@@ -1,13 +1,20 @@
+import os
 import sqlite3
 import json
 import re
 
-db_path = '/home/brian-vasquez/arma3server/a3m_database.sqlite'
+# Dynamically resolve paths
+script_dir = os.path.dirname(os.path.abspath(__file__))
+db_path = os.path.join(os.path.dirname(script_dir), 'a3m_database.sqlite')
 
 def serialize(obj):
     return json.dumps(obj, separators=(',', ':'))
 
 def compile_leaderboards():
+    if not os.path.exists(db_path):
+        print(f"Database not found at {db_path}")
+        return
+
     conn = sqlite3.connect(db_path)
     cursor = conn.cursor()
     
@@ -58,7 +65,7 @@ def compile_leaderboards():
                 total_wealth = 0
                 
                 # Sanitize grad-persistence string: Strip the massive ACE medical string that breaks JSON parsers
-                grad_val_str = re.sub(r'"{""ace_medical_openwounds"".*?}"', '"stripped"', grad_val_str)
+                grad_val_str = re.sub(r'"{\"\"ace_medical_openwounds\"\".*?}"', '"stripped"', grad_val_str)
                 
                 try:
                     grad_val = json.loads(grad_val_str)
